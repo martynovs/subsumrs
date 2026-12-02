@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Format, Clippy, tests, MSRV, and coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v3
+        with:
+          version: "2026.11.15"
+          add_shims_to_path: true
+      - name: Locate the project Cargo cache
+        run: echo "CARGO_HOME=$(mise exec -- printenv CARGO_HOME)" >> "$GITHUB_ENV"
+      - uses: Swatinem/rust-cache@v2
+      - run: just ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-reports
+          path: |
+            tmp/lcov.info
+            tmp/crap-*.json
+            tmp/*.log

@@ -1,0 +1,5 @@
+allow-indexing-slicing-in-tests = true
+allow-panic-in-tests = true
+allow-unwrap-in-tests = true
+
+doc-valid-idents = ["..", "Sumsub", "HMAC-SHA256", "Postman"]

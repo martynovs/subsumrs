@@ -1,0 +1,14 @@
+[settings]
+# Put the pinned toolchain ahead of any Homebrew or system Rust on PATH.
+activate_aggressive = true
+idiomatic_version_file_enable_tools = ["rust"]
+
+[env]
+# Keep Cargo's proxies and binaries separate from globally installed Cargo commands.
+CARGO_HOME = "{{config_root}}/tmp/cargo-home"
+
+[tools]
+just = "1.59.0"
+jq = "1.8.2"
+"aqua:taiki-e/cargo-llvm-cov" = "0.9.1"
+"github:minikin/cargo-crap" = "0.9.0"
